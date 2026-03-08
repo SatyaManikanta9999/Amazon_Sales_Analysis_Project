@@ -227,57 +227,6 @@ ORDER BY branch, avg_rating DESC;
 
 
 
--- Key Insights from the Amazon Sales Data Project
-
-/* 
-1.Product Analysis Insights
-
-The product line with the highest sales volume is “Food and beverages”.
-
-The product line with the lowest performance is “Health and beauty”.
-
-Product lines show varying performance by gender and customer type.
-
-
-
-2. Sales Trend Insights:
-
-Most sales occur in the Evening, followed by Afternoon.
-
-Peak sales days are Friday and Saturday.
-
-Monthly sales peaked in March.
-
-
-
-3.Customer Analysis Insights
-
-Member customers purchase more frequently and generate higher revenue.
-
-The most common customer type is Member.
-
-Gender analysis shows preference patterns — some product lines are more popular among specific genders.
-
-The majority of purchases are made by Female customers overall.
-
-
-4.City and Branch Insights
-
-Yangon is the city with the highest revenue.
-
-Naypyitaw has the lowest sales performance.
-
-
-5.Customer Rating Insights
-
-Ratings are highest in the Evening.
-
-The weekend (especially Friday and Saturday) sees the best customer ratings.
-
-Yangon branch shows relatively higher average ratings compared to others.
-
-*/
-
 
 
 
