@@ -225,9 +225,45 @@ FROM sales_data
 GROUP BY branch, day_name
 ORDER BY branch, avg_rating DESC;
 
+-- ======================================
+-- WINDOW FUNCTION ANALYSIS
+-- ======================================
 
+--29. Rank sales transactions within each city.(ROW_NUMBER())
+SELECT 
+    city,
+    product_line,
+    total,
+    ROW_NUMBER() OVER(PARTITION BY city ORDER BY total DESC) AS sales_rank
+FROM sales_data;
 
+--30. Rank product lines by revenue.(RANK())
+SELECT 
+    product_line,
+    SUM(total) AS revenue,
+    RANK() OVER(ORDER BY SUM(total) DESC) AS revenue_rank
+FROM sales_data
+GROUP BY product_line;
 
+--31. Similar to rank but no gaps.(DENSE_RANK())
+SELECT 
+    city,
+    SUM(total) AS revenue,
+    DENSE_RANK() OVER(ORDER BY SUM(total) DESC) AS revenue_rank
+FROM sales_data
+GROUP BY city;
 
+--32. Running Total using OVER()
+SELECT 
+    date,
+    SUM(total) AS daily_sales,
+    SUM(SUM(total)) OVER(ORDER BY date) AS running_total
+FROM sales_data
+GROUP BY date;
 
-
+--33. Average rating per product line.(PARTITION BY)
+SELECT 
+    product_line,
+    rating,
+    AVG(rating) OVER(PARTITION BY product_line) AS avg_product_rating
+FROM sales_data;

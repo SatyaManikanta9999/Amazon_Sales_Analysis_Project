@@ -2,20 +2,19 @@
 
 ## Project Overview
 
-This project analyzes Amazon sales transaction data using SQL.
-The goal of the analysis is to extract meaningful business insights related to sales performance, customer behavior, product performance, and revenue trends.
+This project analyzes Amazon sales transaction data using SQL to extract meaningful business insights. The analysis focuses on sales performance, customer behavior, product trends, and branch-level performance.
 
-The project demonstrates how SQL can be used for **data cleaning, feature engineering, and exploratory data analysis (EDA)**.
+The project demonstrates practical SQL skills including data querying, aggregation, feature engineering, and advanced analytical queries such as window functions.
 
 ---
 
-## Database Creation
+## Database Setup
 
-A database named **`amazon_sales`** is created and a table called **`sales_data`** is defined to store transactional sales information.
+A database named **amazon_sales** is created and a table called **sales_data** is defined to store the transactional sales information.
 
 ### Table: `sales_data`
 
-The table contains fields such as:
+The dataset contains information such as:
 
 * Invoice ID
 * Branch
@@ -25,12 +24,12 @@ The table contains fields such as:
 * Product Line
 * Unit Price
 * Quantity
-* VAT
+* Tax/VAT
 * Total Sales
-* Date and Time
+* Date
+* Time
 * Payment Method
 * Cost of Goods Sold (COGS)
-* Gross Margin Percentage
 * Gross Income
 * Rating
 
@@ -38,9 +37,9 @@ The table contains fields such as:
 
 ## Feature Engineering
 
-Additional columns were created to enhance analysis:
+Additional columns were created to support better analysis:
 
-### 1. Time of Day
+### Time of Day
 
 Transactions were categorized into:
 
@@ -50,102 +49,133 @@ Transactions were categorized into:
 
 Using a **CASE statement**.
 
-### 2. Day Name
+### Day Name
 
 The weekday of each transaction was extracted using:
 
 `DAYNAME()`
 
-### 3. Month Name
+### Month Name
 
 The month of each transaction was extracted using:
 
 `MONTHNAME()`
 
-These features help analyze **sales trends across time periods**.
+These additional fields help analyze sales patterns across different time periods.
 
 ---
 
-## Business Questions Answered
+## Business Analysis Performed
 
-### Sales & Revenue Analysis
+The SQL queries answer several business questions such as:
 
-* Which product line sells the most units?
-* Which product line generates the highest revenue?
-* Which city generates the highest revenue?
-* Which month produces the most revenue?
-* Which product line generates the highest VAT?
+### Sales Performance
 
-### Customer Analysis
+* Which product line sells the most units
+* Which product line generates the highest revenue
+* Which city produces the highest sales
+* Which month generates the most revenue
 
-* Which customer type contributes the most revenue?
-* Which customer type purchases most frequently?
-* Which gender buys more products?
-* Which product lines are popular among each gender?
+### Customer Insights
+
+* Which customer type contributes the most revenue
+* Gender-based purchasing behavior
+* Customer distribution across branches
 
 ### Product Insights
 
-* Average rating per product line
-* Product performance classification using CASE statements
+* Average ratings for each product line
 * Product lines performing above average sales
+* Product popularity across cities
 
 ### Branch Performance
 
-* Branch sales comparison
-* Branch revenue patterns
-* Rating patterns across branches
+* Branch revenue comparison
+* Sales patterns by branch
+* Rating distribution across branches
 
 ### Time-Based Analysis
 
 * Sales distribution by time of day
-* Sales patterns across weekdays
-* Best rating periods during the day
-* Days with highest customer ratings
+* Sales patterns by weekday
+* Rating trends during different times of the day
+
+---
+
+## Window Function Analysis
+
+Advanced SQL window functions were used to perform deeper analytical queries.
+
+Examples include:
+
+* Ranking product lines based on revenue
+* Ranking cities by total sales
+* Generating running totals of revenue over time
+* Comparing product ratings within product categories
+
+Window functions used:
+
+* `ROW_NUMBER()`
+* `RANK()`
+* `DENSE_RANK()`
+* `OVER()`
+* `PARTITION BY`
+
+These functions help perform **advanced analytical operations without collapsing rows using GROUP BY**.
 
 ---
 
 ## SQL Concepts Used
 
-This project demonstrates the following SQL skills:
+This project demonstrates the following SQL concepts:
 
-* Data Definition Language (DDL)
+### Data Definition
 
-  * `CREATE DATABASE`
-  * `CREATE TABLE`
-  * `ALTER TABLE`
+* `CREATE DATABASE`
+* `CREATE TABLE`
+* `ALTER TABLE`
 
-* Data Querying
+### Data Querying
 
-  * `SELECT`
-  * `WHERE`
+* `SELECT`
+* `WHERE`
+* `DISTINCT`
 
-* Aggregations
+### Aggregations
 
-  * `COUNT()`
-  * `SUM()`
-  * `AVG()`
-  * `ROUND()`
+* `COUNT()`
+* `SUM()`
+* `AVG()`
+* `ROUND()`
 
-* Grouping and Sorting
+### Grouping and Sorting
 
-  * `GROUP BY`
-  * `ORDER BY`
-  * `LIMIT`
+* `GROUP BY`
+* `ORDER BY`
+* `LIMIT`
 
-* Conditional Logic
+### Conditional Logic
 
-  * `CASE`
+* `CASE`
 
-* Filtering Groups
+### Filtering Groups
 
-  * `HAVING`
+* `HAVING`
 
-* Subqueries
+### Subqueries
 
-* Date Functions
+### Date Functions
 
-  * `DAYNAME()`
-  * `MONTHNAME()`
+* `DAYNAME()`
+* `MONTHNAME()`
+
+### Window Functions
+
+* `ROW_NUMBER()`
+* `RANK()`
+* `DENSE_RANK()`
+* `OVER()`
+* `PARTITION BY`
 
 ---
 
@@ -167,6 +197,7 @@ amazon-sales-sql-analysis
 * Business Insight Extraction
 * Data Aggregation and Filtering
 * Analytical Query Writing
+* Window Functions for Advanced Analysis
 
 ---
 
